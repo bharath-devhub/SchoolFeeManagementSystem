@@ -254,14 +254,17 @@
     <Compile Include="Areas\HelpPage\SampleGeneration\SampleDirection.cs" />
     <Compile Include="Areas\HelpPage\SampleGeneration\TextSample.cs" />
     <Compile Include="Areas\HelpPage\XmlDocumentationProvider.cs" />
+    <Compile Include="BaseController.cs" />
+    <Compile Include="Controllers\Concrete\ConfigRepository.cs" />
     <Compile Include="Controllers\Concrete\StudentRepository.cs" />
     <Compile Include="Controllers\Concrete\UserRepository.cs" />
     <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\Interface\IConfig.cs" />
     <Compile Include="Controllers\Interface\IStudent.cs" />
     <Compile Include="Controllers\Interface\IUser.cs" />
     <Compile Include="Controllers\StudentControllers.cs" />
     <Compile Include="Controllers\UserControllers.cs" />
-    <Compile Include="Controllers\ValuesController.cs" />
+    <Compile Include="Controllers\ConfigController.cs" />
     <Compile Include="DTO\Request\Student.cs" />
     <Compile Include="DTO\Request\User.cs" />
     <Compile Include="DTO\ResponseResultDtos.cs" />
@@ -292,22 +295,10 @@
     <Compile Include="Models\User.cs">
       <DependentUpon>SchoolFeeMngSys.tt</DependentUpon>
     </Compile>
-    <Compile Include="Models\USP_FEE_AUDIT_LOG_Result.cs">
-      <DependentUpon>SchoolFeeMngSys.tt</DependentUpon>
-    </Compile>
     <Compile Include="Models\usp_StudentPaymentHistory_Result.cs">
       <DependentUpon>SchoolFeeMngSys.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\usp_StudentViewFees_Result.cs">
-      <DependentUpon>SchoolFeeMngSys.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Models\usp_ViewPaymentRecord_Result.cs">
-      <DependentUpon>SchoolFeeMngSys.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Models\usp_ViewPendingFee_Result.cs">
-      <DependentUpon>SchoolFeeMngSys.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Models\USP_View_Audit_Log_Result.cs">
       <DependentUpon>SchoolFeeMngSys.tt</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />

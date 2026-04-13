@@ -18,10 +18,10 @@ namespace SchoolFeeManagementSystem.DTO.Request
         public string StudentNewPassword { get; set; }
     }
 
-    public class ParentQuestionDto
+    public class QuestionAnswerRequest
     {
-        public int StudentId { get; set; }
-        public string Question { get; set; }
+        public int loginStudentId { get; set; }
+        public string question { get; set; }
     }
 
 }

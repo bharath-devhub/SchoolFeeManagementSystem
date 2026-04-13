@@ -30,22 +30,22 @@ namespace SchoolFeeManagementSystem.Models
         public virtual DbSet<User> Users { get; set; }
         public virtual DbSet<EmailOtpVerification> EmailOtpVerifications { get; set; }
     
-        public virtual int usp_AddFeeRecord(string jSON, ObjectParameter response)
+        public virtual int usp_AddFeeRecord(string jSON, ObjectParameter response, ObjectParameter statusCode)
         {
             var jSONParameter = jSON != null ?
                 new ObjectParameter("JSON", jSON) :
                 new ObjectParameter("JSON", typeof(string));
     
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("usp_AddFeeRecord", jSONParameter, response);
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("usp_AddFeeRecord", jSONParameter, response, statusCode);
         }
     
-        public virtual int usp_AddpaymentDetails(string jSON, ObjectParameter response)
+        public virtual int usp_AddpaymentDetails(string jSON, ObjectParameter response, ObjectParameter statusCode)
         {
             var jSONParameter = jSON != null ?
                 new ObjectParameter("JSON", jSON) :
                 new ObjectParameter("JSON", typeof(string));
     
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("usp_AddpaymentDetails", jSONParameter, response);
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("usp_AddpaymentDetails", jSONParameter, response, statusCode);
         }
     
         public virtual int usp_ResetPassword(string jSON, ObjectParameter response)
@@ -57,44 +57,22 @@ namespace SchoolFeeManagementSystem.Models
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("usp_ResetPassword", jSONParameter, response);
         }
     
-        public virtual int usp_StdLogin(string jSON, ObjectParameter response)
+        public virtual int usp_StdLogin(string jSON, ObjectParameter response, ObjectParameter statusCode, ObjectParameter loginUserId)
         {
             var jSONParameter = jSON != null ?
                 new ObjectParameter("JSON", jSON) :
                 new ObjectParameter("JSON", typeof(string));
     
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("usp_StdLogin", jSONParameter, response);
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("usp_StdLogin", jSONParameter, response, statusCode, loginUserId);
         }
     
-        public virtual int usp_RegisterUser(string jSON, ObjectParameter response)
+        public virtual int usp_AddStudent(string jSON, ObjectParameter response, ObjectParameter statusCode)
         {
             var jSONParameter = jSON != null ?
                 new ObjectParameter("JSON", jSON) :
                 new ObjectParameter("JSON", typeof(string));
     
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("usp_RegisterUser", jSONParameter, response);
-        }
-    
-        public virtual int usp_AddStudent(string jSON, ObjectParameter response)
-        {
-            var jSONParameter = jSON != null ?
-                new ObjectParameter("JSON", jSON) :
-                new ObjectParameter("JSON", typeof(string));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("usp_AddStudent", jSONParameter, response);
-        }
-    
-        public virtual int usp_AdminLogin(string userEmail, string userPassword, ObjectParameter response)
-        {
-            var userEmailParameter = userEmail != null ?
-                new ObjectParameter("UserEmail", userEmail) :
-                new ObjectParameter("UserEmail", typeof(string));
-    
-            var userPasswordParameter = userPassword != null ?
-                new ObjectParameter("UserPassword", userPassword) :
-                new ObjectParameter("UserPassword", typeof(string));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("usp_AdminLogin", userEmailParameter, userPasswordParameter, response);
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("usp_AddStudent", jSONParameter, response, statusCode);
         }
     
         public virtual int usp_StuPasswordReset(string jSON, ObjectParameter response)
@@ -115,6 +93,95 @@ namespace SchoolFeeManagementSystem.Models
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<usp_StudentViewFees_Result>("usp_StudentViewFees", loggedInStudentIDParameter, response);
         }
     
+        public virtual ObjectResult<string> USP_Filter_parameter(Nullable<long> menuId)
+        {
+            var menuIdParameter = menuId.HasValue ?
+                new ObjectParameter("menuId", menuId) :
+                new ObjectParameter("menuId", typeof(long));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<string>("USP_Filter_parameter", menuIdParameter);
+        }
+    
+        public virtual int usp_AdminLogin(string userEmail, string userPassword, ObjectParameter response, ObjectParameter loginUserId)
+        {
+            var userEmailParameter = userEmail != null ?
+                new ObjectParameter("UserEmail", userEmail) :
+                new ObjectParameter("UserEmail", typeof(string));
+    
+            var userPasswordParameter = userPassword != null ?
+                new ObjectParameter("UserPassword", userPassword) :
+                new ObjectParameter("UserPassword", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("usp_AdminLogin", userEmailParameter, userPasswordParameter, response, loginUserId);
+        }
+    
+        public virtual int usp_RegisterUser(string jSON, ObjectParameter response, ObjectParameter loginUserId)
+        {
+            var jSONParameter = jSON != null ?
+                new ObjectParameter("JSON", jSON) :
+                new ObjectParameter("JSON", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("usp_RegisterUser", jSONParameter, response, loginUserId);
+        }
+    
+        public virtual int USP_GET_FROM_FIELDS(Nullable<int> formId, ObjectParameter response, ObjectParameter statusCode)
+        {
+            var formIdParameter = formId.HasValue ?
+                new ObjectParameter("FormId", formId) :
+                new ObjectParameter("FormId", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("USP_GET_FROM_FIELDS", formIdParameter, response, statusCode);
+        }
+    
+        public virtual int usp_ViewPendingFee(Nullable<int> studentID, ObjectParameter response, ObjectParameter statusCode)
+        {
+            var studentIDParameter = studentID.HasValue ?
+                new ObjectParameter("StudentID", studentID) :
+                new ObjectParameter("StudentID", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("usp_ViewPendingFee", studentIDParameter, response, statusCode);
+        }
+    
+        public virtual int usp_ViewPaymentRecord(Nullable<int> studentID, ObjectParameter response, ObjectParameter statusCode, ObjectParameter jSONSTRING)
+        {
+            var studentIDParameter = studentID.HasValue ?
+                new ObjectParameter("StudentID", studentID) :
+                new ObjectParameter("StudentID", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("usp_ViewPaymentRecord", studentIDParameter, response, statusCode, jSONSTRING);
+        }
+    
+        public virtual int USP_View_Audit_Log(Nullable<int> loggedInUserID, ObjectParameter statusCode, ObjectParameter jSONSTRING)
+        {
+            var loggedInUserIDParameter = loggedInUserID.HasValue ?
+                new ObjectParameter("loggedInUserID", loggedInUserID) :
+                new ObjectParameter("loggedInUserID", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("USP_View_Audit_Log", loggedInUserIDParameter, statusCode, jSONSTRING);
+        }
+    
+        public virtual ObjectResult<string> USP_FEE_AUDIT_LOG(Nullable<int> loggedInUserID, ObjectParameter statusCode, ObjectParameter jSONSTRING)
+        {
+            var loggedInUserIDParameter = loggedInUserID.HasValue ?
+                new ObjectParameter("loggedInUserID", loggedInUserID) :
+                new ObjectParameter("loggedInUserID", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<string>("USP_FEE_AUDIT_LOG", loggedInUserIDParameter, statusCode, jSONSTRING);
+        }
+    
+        public virtual int USP_AuditFeeLog(Nullable<int> loginUserId, Nullable<int> studentId, ObjectParameter statusCode, ObjectParameter jSONSTRING)
+        {
+            var loginUserIdParameter = loginUserId.HasValue ?
+                new ObjectParameter("LoginUserId", loginUserId) :
+                new ObjectParameter("LoginUserId", typeof(int));
+    
+            var studentIdParameter = studentId.HasValue ?
+                new ObjectParameter("studentId", studentId) :
+                new ObjectParameter("studentId", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("USP_AuditFeeLog", loginUserIdParameter, studentIdParameter, statusCode, jSONSTRING);
+        }
+    
         public virtual ObjectResult<usp_StudentPaymentHistory_Result> usp_StudentPaymentHistory(Nullable<int> loggedInStudentID, ObjectParameter response)
         {
             var loggedInStudentIDParameter = loggedInStudentID.HasValue ?
@@ -124,40 +191,17 @@ namespace SchoolFeeManagementSystem.Models
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<usp_StudentPaymentHistory_Result>("usp_StudentPaymentHistory", loggedInStudentIDParameter, response);
         }
     
-        public virtual ObjectResult<usp_ViewPaymentRecord_Result> usp_ViewPaymentRecord(Nullable<int> studentID, ObjectParameter response)
+        public virtual int USP_GetStudents(Nullable<int> loginUserId, Nullable<int> studentId, ObjectParameter statusCode, ObjectParameter jSONSTRING)
         {
-            var studentIDParameter = studentID.HasValue ?
-                new ObjectParameter("StudentID", studentID) :
-                new ObjectParameter("StudentID", typeof(int));
+            var loginUserIdParameter = loginUserId.HasValue ?
+                new ObjectParameter("LoginUserId", loginUserId) :
+                new ObjectParameter("LoginUserId", typeof(int));
     
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<usp_ViewPaymentRecord_Result>("usp_ViewPaymentRecord", studentIDParameter, response);
-        }
+            var studentIdParameter = studentId.HasValue ?
+                new ObjectParameter("studentId", studentId) :
+                new ObjectParameter("studentId", typeof(int));
     
-        public virtual ObjectResult<usp_ViewPendingFee_Result> usp_ViewPendingFee(Nullable<int> studentID, ObjectParameter response)
-        {
-            var studentIDParameter = studentID.HasValue ?
-                new ObjectParameter("StudentID", studentID) :
-                new ObjectParameter("StudentID", typeof(int));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<usp_ViewPendingFee_Result>("usp_ViewPendingFee", studentIDParameter, response);
-        }
-    
-        public virtual ObjectResult<USP_FEE_AUDIT_LOG_Result> USP_FEE_AUDIT_LOG(Nullable<int> loggedInUserId)
-        {
-            var loggedInUserIdParameter = loggedInUserId.HasValue ?
-                new ObjectParameter("LoggedInUserId", loggedInUserId) :
-                new ObjectParameter("LoggedInUserId", typeof(int));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<USP_FEE_AUDIT_LOG_Result>("USP_FEE_AUDIT_LOG", loggedInUserIdParameter);
-        }
-    
-        public virtual ObjectResult<USP_View_Audit_Log_Result> USP_View_Audit_Log(Nullable<int> loggedInUserID)
-        {
-            var loggedInUserIDParameter = loggedInUserID.HasValue ?
-                new ObjectParameter("loggedInUserID", loggedInUserID) :
-                new ObjectParameter("loggedInUserID", typeof(int));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<USP_View_Audit_Log_Result>("USP_View_Audit_Log", loggedInUserIDParameter);
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("USP_GetStudents", loginUserIdParameter, studentIdParameter, statusCode, jSONSTRING);
         }
     }
 }

@@ -14,15 +14,16 @@ namespace SchoolFeeManagementSystem.Controllers.Interface
 {
     public interface IUser
     {
-        ResponseResultDtos RegisterUser(RegisterUser registerUser);
-        ResponseResultDtos UserLogin(UserLogin userLogin);
+        LoginResponseDtos RegisterUser(RegisterUser registerUser);
+        LoginResponseDtos UserLogin(UserLogin userLogin);
         ResponseResultDtos ResetPassword(ResetPassword resetPassword);
         ResponseResultDtos AddStudent(AddStudent addStudent);
         ResponseResultDtos AddStudentFee(AddStudentFee addStudentFee);
         ResponseResultDtos AddStudentPayment(AddStudentPayment addStudentPayment);
-        ResponseResultsDataDtos<usp_ViewPendingFee_Result> ViewPendingFees(int? studentID = null);
-        ResponseResultsDataDtos<usp_ViewPaymentRecord_Result> ViewPaymentRecord(int? studentID = null);
-        ResponseResultsDataDtos<USP_FEE_AUDIT_LOG_Result> ViewFeeAuditLog(int loggedInUserID);
-        ResponseResultsDataDtos<USP_View_Audit_Log_Result> ViewAuditLog(int loggedInUserID);
+        ViewPendingFeeAdmin ViewPendingFees(int? studentId = null);
+        ViewPaymentRecordAdmin ViewPaymentRecord(int? StudentId = null);
+        AuditLogFeeAdmin ViewFeeAuditLog(int loginUserId, int? studentId = null);
+        AuditLogAdmin ViewAuditLog(int loginUserId);
+        ViewStudents ViewStudents(int loginUserId, int? studentId = null);
     }
 }

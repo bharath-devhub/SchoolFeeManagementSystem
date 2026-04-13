@@ -1,7 +1,10 @@
 ﻿using Microsoft.Ajax.Utilities;
 using Newtonsoft.Json;
 using SchoolFeeManagementSystem.Controllers.Concrete;
+using SchoolFeeManagementSystem.Controllers.Interface;
+using SchoolFeeManagementSystem.DTO;
 using SchoolFeeManagementSystem.DTO.Request;
+using SchoolFeeManagementSystem.DTO.Response;
 using SchoolFeeManagementSystem.Methods;
 using SchoolFeeManagementSystem.Models;
 using System;
@@ -23,7 +26,7 @@ namespace SchoolFeeManagementSystem.Controllers
     [RoutePrefix("SFMS/User")]
     public class UserController : ApiController
     {
-        UserRepository _UserRepository;
+        IUser _UserRepository;
         SchoolFeeMngSysEntities _SFMSDB;
         OTPMethods _Otp;
         public UserController()
@@ -37,13 +40,64 @@ namespace SchoolFeeManagementSystem.Controllers
         [Route("SendRegistrationOTP")]
         public IHttpActionResult SendRegistrationOTP(EmailRequest request)
         {
-            var result = _UserRepository.SendRegistrationOTP(request);
-            return Ok(result);
+            ResponseResultDtos OtpMessage = new ResponseResultDtos();
+            try
+            {
+                if (!_Otp.IsValidEmail(request.Email))
+                {
+                    OtpMessage.message = "Invalid Email Address";
+                    OtpMessage.status = "Failed";
+                    OtpMessage.statusCode = "400";
+                    return Ok(OtpMessage);
+                }
+
+                bool isEmailExist = _SFMSDB.Users.Any(u => u.UserEmail == request.Email);
+
+                if (isEmailExist)
+                {
+                    OtpMessage.message = "Email Already Registered";
+                    OtpMessage.status = "Failed";
+                    OtpMessage.statusCode = "400";
+                    return Ok(OtpMessage);
+                }
+                else
+                {
+                    string otp = _Otp.GenerateOtp();
+                    _Otp.SaveOtp(request.Email, otp, "Registration");
+
+                    string subject = "Registration OTP - School Fee Portal";
+                    string body = $"<h3>Your OTP is <b>{otp}</b></h3> Valid for 5 minutes.";
+                    Task.Run(async () =>
+                    {
+                        try
+                        {
+                            await _Otp.SendEmailAsync(request.Email, subject, body);
+                        }
+                        catch (Exception ex)
+                        {
+                            // error
+                        }
+                    });
+
+                    OtpMessage.message = "OTP Sent Successfully";
+                    OtpMessage.status = "Success";
+                    OtpMessage.statusCode = "200";
+
+                }
+            }
+            catch (Exception ex)
+            {
+                OtpMessage.message = ex.Message;
+                OtpMessage.status = "Failed";
+                OtpMessage.statusCode = "400";
+            }
+            return Ok(OtpMessage);
         }
 
-        
+
+
         [HttpPost]
-        [Route("Register")]
+        [Route("Registration")]
         public async Task<IHttpActionResult> RegisterUser([FromBody] RegisterUser request)
         {
 
@@ -52,10 +106,20 @@ namespace SchoolFeeManagementSystem.Controllers
                 .OrderByDescending(x => x.Expiry).FirstOrDefaultAsync();
 
             if (otpRecord == null)
-                return BadRequest("Invalid OTP");
+                return Content(System.Net.HttpStatusCode.OK, new
+                {
+                    message = "Invalid OTP",
+                    status = "Failed",
+                    statusCode = "400"
+                });
 
             if (otpRecord.Expiry < DateTime.Now)
-                return BadRequest("OTP expired");
+                return Content(System.Net.HttpStatusCode.OK, new
+                {
+                    message = "OTP expired",
+                    status = "Failed",
+                    statusCode = "400"
+                });
 
             otpRecord.IsUsed = true;
             await _SFMSDB.SaveChangesAsync();
@@ -89,7 +153,12 @@ namespace SchoolFeeManagementSystem.Controllers
         {
             var user = await _SFMSDB.Users.FirstOrDefaultAsync(x => x.UserEmail == request.Email);
             if (user == null)
-                return BadRequest("Email not registered");
+                return Content(System.Net.HttpStatusCode.BadRequest, new
+                {
+                    message = "Email not registered",
+                    status = "Failed",
+                    statusCode = "400" 
+                });
 
             string otp = _Otp.GenerateOtp();
             await _Otp.SaveOtp(request.Email, otp ,"ForgotPassword");
@@ -114,10 +183,20 @@ namespace SchoolFeeManagementSystem.Controllers
                 .FirstOrDefaultAsync();
 
             if (otpRecord == null)
-                return BadRequest("Invalid OTP");
+                return Content(System.Net.HttpStatusCode.OK, new
+                {
+                    message = "Invalid OTP",
+                    status = "Failed",
+                    statusCode = "400"
+                });
 
             if (otpRecord.Expiry < DateTime.Now)
-                return BadRequest("OTP expired");
+                return Content(System.Net.HttpStatusCode.OK, new
+                {
+                    message = "OTP expired",
+                    status = "Failed",
+                    statusCode = "400"
+                });
 
             otpRecord.IsUsed = true;
             await _SFMSDB.SaveChangesAsync();
@@ -189,9 +268,9 @@ namespace SchoolFeeManagementSystem.Controllers
         [HttpGet]
         [Route("ViewPendingFees")]
 
-        public IHttpActionResult ViewPendingFees(int? studentID = null)
+        public IHttpActionResult ViewPendingFees(int? studentId = null)
         {
-            var result = _UserRepository.ViewPendingFees(studentID);
+            var result = _UserRepository.ViewPendingFees(studentId);
             return Ok(result);
         }
 
@@ -207,17 +286,24 @@ namespace SchoolFeeManagementSystem.Controllers
 
         [HttpGet]
         [Route("ViewAuditLog")]
-        public IHttpActionResult ViewAuditLog(int loggedInUserID)
+        public IHttpActionResult ViewAuditLog(int loginUserId)
         {
-            var result = _UserRepository.ViewAuditLog(loggedInUserID);
+            var result = _UserRepository.ViewAuditLog(loginUserId);
             return Ok(result);
         }
 
         [HttpGet]
         [Route ("ViewFeeAuditLog")]
-        public IHttpActionResult ViewFeeAuditLog(int loggedInUserID)
+        public IHttpActionResult ViewFeeAuditLog(int loginUserId, int? studentId = null)
         {
-            var result = _UserRepository.ViewFeeAuditLog(loggedInUserID);
+            var result = _UserRepository.ViewFeeAuditLog(loginUserId, studentId);
+            return Ok(result);
+        }
+        [HttpGet]
+        [Route("ViewStudents")]
+        public IHttpActionResult ViewStudents(int loginUserId, int? studentId = null)
+        {
+            var result = _UserRepository.ViewStudents(loginUserId, studentId);
             return Ok(result);
         }
     }

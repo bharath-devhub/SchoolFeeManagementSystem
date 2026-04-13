@@ -5,18 +5,21 @@ using System.Web;
 
 namespace SchoolFeeManagementSystem.DTO.Response
 {
-    public class FeesResponseDto
+    public class UserResponseDtos
     {
-        public int FeeID { get; set; }
-        public int StudentID { get; set; }
-        public string Name { get; set; }
-        public string Class { get; set; }
-        public string Email { get; set; }
-        public string FeeType { get; set; }
-        public string AcademicYear { get; set; }
-        public decimal Amount { get; set; }
-        public decimal Balance { get; set; }
-        public DateTime DueDate { get; set; }
-        public string Status { get; set; }
+        public class FilterParameterResponse
+        {
+            public ResponseResultDtos responseResultDtos { get; set; }
+            public List<filterparameterdata> filterparameterdata { get; set; }
+
+        }
+        public class filterparameterdata
+        {
+            public int ID { get; set; }
+            public string Name { get; set; }
+            public string Description { get; set; }
+        }
+
+
     }
 }

@@ -13,12 +13,12 @@ namespace SchoolFeeManagementSystem.Controllers.Interface
 {
     public interface IStudent
     {
-        ResponseResultDtos Login(StudentLogin studentLogin);
+        LoginResponseDtos Login(StudentLogin studentLogin);
         ResponseResultDtos ResetPassword(StudentPasswordReset studentPasswordReset);
-        ResponseResultsDataDtos<usp_StudentPaymentHistory_Result> PaymentHistory(int loggedInStudentID);
-        ResponseResultsDataDtos<usp_StudentViewFees_Result> Fees(int loggedInStudentID);
-        Task<ResponseResultDtos> GetAiPendingFeeExplanation(int loggedInStudentID);
-        Task<ResponseResultDtos> AnswerParentQuestion(int studentId, string question);
+        ResponseResultsDataDtos<usp_StudentPaymentHistory_Result> PaymentHistory(int loginStudentId);
+        ResponseResultsDataDtos<usp_StudentViewFees_Result> Fees(int loginStudentId);
+        Task<ResponseResultDtos> GetAiPendingFeeExplanation(int loginStudentId);
+        Task<ResponseResultDtos> QuestionAnswer(QuestionAnswerRequest request);
 
     }
 }

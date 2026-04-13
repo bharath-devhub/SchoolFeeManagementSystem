@@ -1,5 +1,6 @@
 ﻿using Newtonsoft.Json;
 using SchoolFeeManagementSystem.Controllers.Concrete;
+using SchoolFeeManagementSystem.Controllers.Interface;
 using SchoolFeeManagementSystem.DTO.Request;
 using SchoolFeeManagementSystem.Models;
 using System;
@@ -17,7 +18,7 @@ namespace SchoolFeeManagementSystem.Controllers
     [RoutePrefix("SFMS/Student")]
     public class StudentController : ApiController
     {
-        StudentRepository _studentRepository;
+        IStudent _studentRepository;
 
         // Parameterless constructor so Web API can create the controller when DI is not configured
         public StudentController()
@@ -47,9 +48,9 @@ namespace SchoolFeeManagementSystem.Controllers
         [HttpGet]
         [Route("PaymentHistory")]
 
-        public IHttpActionResult PaymentHistory(int loggedInStudentID)
+        public IHttpActionResult PaymentHistory(int loginStudentId)
         {
-            var result = _studentRepository.PaymentHistory(loggedInStudentID);
+            var result = _studentRepository.PaymentHistory(loginStudentId);
             return Ok(result);
         }
 
@@ -57,25 +58,25 @@ namespace SchoolFeeManagementSystem.Controllers
         [HttpGet]
         [Route("Fees")]
 
-        public IHttpActionResult Fees(int loggedInStudentID)
+        public IHttpActionResult Fees(int loginStudentId)
         {
-            var result = _studentRepository.Fees(loggedInStudentID);
+            var result = _studentRepository.Fees(loginStudentId);
             return Ok(result);
         }
 
         [HttpGet]
         [Route("Pending-fee/{studentId}")]
-        public async Task<IHttpActionResult> GetAiPendingFee(int studentId)
+        public async Task<IHttpActionResult> GetAiPendingFee(int loginStudentId)
         {
-            var result = await _studentRepository.GetAiPendingFeeExplanation(studentId);
+            var result = await _studentRepository.GetAiPendingFeeExplanation(loginStudentId);
             return Ok(result);
         }
 
         [HttpPost]
-        [Route("AnswerParentQuestion")]
-        public async Task<IHttpActionResult> AnswerParentQuestion(ParentQuestionDto parentQuestionDto)
+        [Route("QuestionAnswer")]
+        public async Task<IHttpActionResult> QuestionAnswer(QuestionAnswerRequest request)
         {
-            var result = await _studentRepository.AnswerParentQuestion(parentQuestionDto.StudentId, parentQuestionDto.Question);
+            var result = await _studentRepository.QuestionAnswer(request);
             return Ok(result);
         }
     }

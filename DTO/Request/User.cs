@@ -31,8 +31,8 @@ namespace SchoolFeeManagementSystem.DTO.Request
     }
     public class UserLogin
     {
-        public string UserEmail { get; set; }
-        public string UserPassword { get; set; }
+        public string Email { get; set; }
+        public string Password { get; set; }
     }
 
     public class ResetPassword
@@ -56,21 +56,20 @@ namespace SchoolFeeManagementSystem.DTO.Request
     public class AddStudent
     {
         public StudentDetails Student { get; set; }
-        public int UserID { get; set; }
+        public int loginUserId { get; set; }
     }
     public class StudentFeeDetails
     {
         public string StudentID { get; set; }
         public decimal Amount { get; set; }
         public DateTime DueDate { get; set; }
-        public string Status { get; set; }
         public string FeeType { get; set; }
         public string AcademicYear { get; set; }
     }
     public class AddStudentFee
     {
         public StudentFeeDetails StudentFee { get; set; }
-        public int LoggedInUserID { get; set; }
+        public int loginUserId { get; set; }
     }
     public class StudentPaymentDetails
     {
@@ -84,6 +83,11 @@ namespace SchoolFeeManagementSystem.DTO.Request
     public class AddStudentPayment
     {
         public StudentPaymentDetails StudentPayment { get; set; }
-        public int LoggedInUserID { get; set; }
+        public int loginUserId { get; set; }
+    }
+
+    public class FilterParameter
+    {
+        public long MenuID { get; set; }
     }
 }

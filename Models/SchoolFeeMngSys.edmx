@@ -31,26 +31,45 @@
         <Function Name="usp_AddFeeRecord" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="JSON" Type="nvarchar(max)" Mode="In" />
           <Parameter Name="Response" Type="nvarchar" Mode="InOut" />
+          <Parameter Name="StatusCode" Type="nvarchar" Mode="InOut" />
         </Function>
         <Function Name="usp_AddpaymentDetails" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="JSON" Type="nvarchar(max)" Mode="In" />
           <Parameter Name="Response" Type="nvarchar" Mode="InOut" />
+          <Parameter Name="StatusCode" Type="nvarchar" Mode="InOut" />
         </Function>
         <Function Name="usp_AddStudent" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="JSON" Type="nvarchar(max)" Mode="In" />
           <Parameter Name="Response" Type="nvarchar" Mode="InOut" />
+          <Parameter Name="StatusCode" Type="nvarchar" Mode="InOut" />
         </Function>
         <Function Name="usp_AdminLogin" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="UserEmail" Type="nvarchar" Mode="In" />
           <Parameter Name="UserPassword" Type="nvarchar" Mode="In" />
           <Parameter Name="Response" Type="nvarchar" Mode="InOut" />
+          <Parameter Name="LoginUserId" Type="nvarchar" Mode="InOut" />
         </Function>
-        <Function Name="USP_FEE_AUDIT_LOG" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-          <Parameter Name="LoggedInUserId" Type="int" Mode="In" />
+        <Function Name="USP_AuditFeeLog" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="LoginUserId" Type="int" Mode="In" />
+          <Parameter Name="studentId" Type="int" Mode="In" />
+          <Parameter Name="StatusCode" Type="nvarchar" Mode="InOut" />
+          <Parameter Name="JSONSTRING" Type="nvarchar(max)" Mode="InOut" />
+        </Function>
+        <Function Name="USP_GET_FROM_FIELDS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="FormId" Type="int" Mode="In" />
+          <Parameter Name="Response" Type="nvarchar(max)" Mode="InOut" />
+          <Parameter Name="StatusCode" Type="nvarchar" Mode="InOut" />
+        </Function>
+        <Function Name="USP_GetStudents" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="LoginUserId" Type="int" Mode="In" />
+          <Parameter Name="studentId" Type="int" Mode="In" />
+          <Parameter Name="StatusCode" Type="nvarchar" Mode="InOut" />
+          <Parameter Name="JSONSTRING" Type="nvarchar(max)" Mode="InOut" />
         </Function>
         <Function Name="usp_RegisterUser" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="JSON" Type="varchar(max)" Mode="In" />
           <Parameter Name="Response" Type="nvarchar" Mode="InOut" />
+          <Parameter Name="LoginUserId" Type="nvarchar" Mode="InOut" />
         </Function>
         <Function Name="usp_ResetPassword" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="JSON" Type="nvarchar(max)" Mode="In" />
@@ -59,6 +78,8 @@
         <Function Name="usp_StdLogin" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="JSON" Type="nvarchar(max)" Mode="In" />
           <Parameter Name="Response" Type="nvarchar" Mode="InOut" />
+          <Parameter Name="StatusCode" Type="nvarchar" Mode="InOut" />
+          <Parameter Name="LoginUserId" Type="nvarchar" Mode="InOut" />
         </Function>
         <Function Name="usp_StudentPaymentHistory" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="LoggedInStudentID" Type="int" Mode="In" />
@@ -74,14 +95,19 @@
         </Function>
         <Function Name="USP_View_Audit_Log" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="loggedInUserID" Type="int" Mode="In" />
+          <Parameter Name="StatusCode" Type="nvarchar" Mode="InOut" />
+          <Parameter Name="JSONSTRING" Type="nvarchar(max)" Mode="InOut" />
         </Function>
         <Function Name="usp_ViewPaymentRecord" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="StudentID" Type="int" Mode="In" />
           <Parameter Name="Response" Type="nvarchar" Mode="InOut" />
+          <Parameter Name="StatusCode" Type="nvarchar" Mode="InOut" />
+          <Parameter Name="JSONSTRING" Type="nvarchar(max)" Mode="InOut" />
         </Function>
         <Function Name="usp_ViewPendingFee" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="StudentID" Type="int" Mode="In" />
-          <Parameter Name="Response" Type="nvarchar" Mode="InOut" />
+          <Parameter Name="Response" Type="nvarchar(max)" Mode="InOut" />
+          <Parameter Name="statusCode" Type="nvarchar" Mode="InOut" />
         </Function>
         <EntityContainer Name="School_fee_Mng_SysModelStoreContainer">
           <EntitySet Name="EmailOtpVerification" EntityType="Self.EmailOtpVerification" Schema="dbo" store:Type="Tables" />
@@ -95,10 +121,12 @@
           <FunctionImport Name="usp_AddFeeRecord">
             <Parameter Name="JSON" Mode="In" Type="String" />
             <Parameter Name="Response" Mode="InOut" Type="String" />
+            <Parameter Name="StatusCode" Mode="InOut" Type="String" />
           </FunctionImport>
           <FunctionImport Name="usp_AddpaymentDetails">
             <Parameter Name="JSON" Mode="In" Type="String" />
             <Parameter Name="Response" Mode="InOut" Type="String" />
+            <Parameter Name="StatusCode" Mode="InOut" Type="String" />
           </FunctionImport>
           <FunctionImport Name="usp_ResetPassword">
             <Parameter Name="JSON" Mode="In" Type="String" />
@@ -107,19 +135,13 @@
           <FunctionImport Name="usp_StdLogin">
             <Parameter Name="JSON" Mode="In" Type="String" />
             <Parameter Name="Response" Mode="InOut" Type="String" />
-          </FunctionImport>
-          <FunctionImport Name="usp_RegisterUser">
-            <Parameter Name="JSON" Mode="In" Type="String" />
-            <Parameter Name="Response" Mode="InOut" Type="String" />
+            <Parameter Name="StatusCode" Mode="InOut" Type="String" />
+            <Parameter Name="LoginUserId" Mode="InOut" Type="String" />
           </FunctionImport>
           <FunctionImport Name="usp_AddStudent">
             <Parameter Name="JSON" Mode="In" Type="String" />
             <Parameter Name="Response" Mode="InOut" Type="String" />
-          </FunctionImport>
-          <FunctionImport Name="usp_AdminLogin">
-            <Parameter Name="UserEmail" Mode="In" Type="String" />
-            <Parameter Name="UserPassword" Mode="In" Type="String" />
-            <Parameter Name="Response" Mode="InOut" Type="String" />
+            <Parameter Name="StatusCode" Mode="InOut" Type="String" />
           </FunctionImport>
           <FunctionImport Name="usp_StuPasswordReset">
             <Parameter Name="JSON" Mode="In" Type="String" />
@@ -129,26 +151,64 @@
             <Parameter Name="LoggedInStudentID" Mode="In" Type="Int32" />
             <Parameter Name="Response" Mode="InOut" Type="String" />
           </FunctionImport>
+          <EntitySet Name="Users" EntityType="School_fee_Mng_SysModel.User" />
+          <EntitySet Name="EmailOtpVerifications" EntityType="School_fee_Mng_SysModel.EmailOtpVerification" />
+          <FunctionImport Name="USP_Filter_parameter" ReturnType="Collection(String)">
+            <Parameter Name="menuId" Mode="In" Type="Int64" />
+          </FunctionImport>
+          <FunctionImport Name="usp_AdminLogin">
+            <Parameter Name="UserEmail" Mode="In" Type="String" />
+            <Parameter Name="UserPassword" Mode="In" Type="String" />
+            <Parameter Name="Response" Mode="InOut" Type="String" />
+            <Parameter Name="LoginUserId" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="usp_RegisterUser">
+            <Parameter Name="JSON" Mode="In" Type="String" />
+            <Parameter Name="Response" Mode="InOut" Type="String" />
+            <Parameter Name="LoginUserId" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="USP_GET_FROM_FIELDS">
+            <Parameter Name="FormId" Mode="In" Type="Int32" />
+            <Parameter Name="Response" Mode="InOut" Type="String" />
+            <Parameter Name="StatusCode" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="usp_ViewPendingFee">
+            <Parameter Name="StudentID" Mode="In" Type="Int32" />
+            <Parameter Name="Response" Mode="InOut" Type="String" />
+            <Parameter Name="statusCode" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="usp_ViewPaymentRecord">
+            <Parameter Name="StudentID" Mode="In" Type="Int32" />
+            <Parameter Name="Response" Mode="InOut" Type="String" />
+            <Parameter Name="StatusCode" Mode="InOut" Type="String" />
+            <Parameter Name="JSONSTRING" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="USP_View_Audit_Log">
+            <Parameter Name="loggedInUserID" Mode="In" Type="Int32" />
+            <Parameter Name="StatusCode" Mode="InOut" Type="String" />
+            <Parameter Name="JSONSTRING" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="USP_FEE_AUDIT_LOG" ReturnType="Collection(String)">
+            <Parameter Name="loggedInUserID" Mode="In" Type="Int32" />
+            <Parameter Name="StatusCode" Mode="InOut" Type="String" />
+            <Parameter Name="JSONSTRING" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="USP_AuditFeeLog">
+            <Parameter Name="LoginUserId" Mode="In" Type="Int32" />
+            <Parameter Name="studentId" Mode="In" Type="Int32" />
+            <Parameter Name="StatusCode" Mode="InOut" Type="String" />
+            <Parameter Name="JSONSTRING" Mode="InOut" Type="String" />
+          </FunctionImport>
           <FunctionImport Name="usp_StudentPaymentHistory" ReturnType="Collection(School_fee_Mng_SysModel.usp_StudentPaymentHistory_Result)">
             <Parameter Name="LoggedInStudentID" Mode="In" Type="Int32" />
             <Parameter Name="Response" Mode="InOut" Type="String" />
           </FunctionImport>
-          <FunctionImport Name="usp_ViewPaymentRecord" ReturnType="Collection(School_fee_Mng_SysModel.usp_ViewPaymentRecord_Result)">
-            <Parameter Name="StudentID" Mode="In" Type="Int32" />
-            <Parameter Name="Response" Mode="InOut" Type="String" />
+          <FunctionImport Name="USP_GetStudents">
+            <Parameter Name="LoginUserId" Mode="In" Type="Int32" />
+            <Parameter Name="studentId" Mode="In" Type="Int32" />
+            <Parameter Name="StatusCode" Mode="InOut" Type="String" />
+            <Parameter Name="JSONSTRING" Mode="InOut" Type="String" />
           </FunctionImport>
-          <FunctionImport Name="usp_ViewPendingFee" ReturnType="Collection(School_fee_Mng_SysModel.usp_ViewPendingFee_Result)">
-            <Parameter Name="StudentID" Mode="In" Type="Int32" />
-            <Parameter Name="Response" Mode="InOut" Type="String" />
-          </FunctionImport>
-          <FunctionImport Name="USP_FEE_AUDIT_LOG" ReturnType="Collection(School_fee_Mng_SysModel.USP_FEE_AUDIT_LOG_Result)">
-          <Parameter Name="LoggedInUserId" Mode="In" Type="Int32" />
-          </FunctionImport>
-          <FunctionImport Name="USP_View_Audit_Log" ReturnType="Collection(School_fee_Mng_SysModel.USP_View_Audit_Log_Result)">
-          <Parameter Name="loggedInUserID" Mode="In" Type="Int32" />
-          </FunctionImport>
-          <EntitySet Name="Users" EntityType="School_fee_Mng_SysModel.User" />
-          <EntitySet Name="EmailOtpVerifications" EntityType="School_fee_Mng_SysModel.EmailOtpVerification" />
         </EntityContainer>
         <ComplexType Name="usp_StudentViewFees_Result">
           <Property Type="Int32" Name="FeeID" Nullable="false" />
@@ -159,65 +219,6 @@
           <Property Type="Decimal" Name="Balance" Nullable="true" Precision="38" Scale="2" />
           <Property Type="DateTime" Name="DueDate" Nullable="true" />
           <Property Type="String" Name="Status" Nullable="false" MaxLength="20" />
-        </ComplexType>
-        <ComplexType Name="usp_StudentPaymentHistory_Result">
-          <Property Type="Int32" Name="PaymentID" Nullable="false" />
-          <Property Type="String" Name="FeeType" Nullable="true" MaxLength="50" />
-          <Property Type="Decimal" Name="Amount" Nullable="true" Precision="10" Scale="2" />
-          <Property Type="Decimal" Name="AmountPaid" Nullable="false" Precision="10" Scale="2" />
-          <Property Type="String" Name="PaymentMethod" Nullable="true" MaxLength="50" />
-          <Property Type="DateTime" Name="PaymentDate" Nullable="true" Precision="23" />
-          <Property Type="String" Name="Remarks" Nullable="true" MaxLength="100" />
-          <Property Type="String" Name="CurrentStatus" Nullable="false" MaxLength="20" />
-          <Property Type="Decimal" Name="CumulativePaid" Nullable="true" Precision="38" Scale="2" />
-          <Property Type="Decimal" Name="Balance" Nullable="true" Precision="38" Scale="2" />
-        </ComplexType>
-        <ComplexType Name="usp_ViewPaymentRecord_Result">
-          <Property Type="Int32" Name="StudentID" Nullable="false" />
-          <Property Type="String" Name="StudentName" Nullable="true" MaxLength="201" />
-          <Property Type="Int32" Name="FeeID" Nullable="false" />
-          <Property Type="String" Name="FeeType" Nullable="true" MaxLength="50" />
-          <Property Type="Int32" Name="PaymentID" Nullable="false" />
-          <Property Type="Decimal" Name="TotalFeeAmount" Nullable="true" Precision="10" Scale="2" />
-          <Property Type="Decimal" Name="PaymentAmount" Nullable="false" Precision="10" Scale="2" />
-          <Property Type="Decimal" Name="BalanceAfterPayment" Nullable="true" Precision="38" Scale="2" />
-          <Property Type="DateTime" Name="PaymentDate" Nullable="true" Precision="23" />
-          <Property Type="String" Name="PaymentMethod" Nullable="true" MaxLength="50" />
-          <Property Type="String" Name="CurrentFeeStatus" Nullable="false" MaxLength="20" />
-        </ComplexType>
-        <ComplexType Name="usp_ViewPendingFee_Result">
-          <Property Type="Int32" Name="FeeID" Nullable="false" />
-          <Property Type="Int32" Name="StudentID" Nullable="true" />
-          <Property Type="String" Name="Name" Nullable="true" MaxLength="201" />
-          <Property Type="String" Name="Class" Nullable="true" MaxLength="20" />
-          <Property Type="String" Name="Email" Nullable="true" MaxLength="200" />
-          <Property Type="String" Name="FeeType" Nullable="true" MaxLength="50" />
-          <Property Type="String" Name="AcademicYear" Nullable="true" MaxLength="20" />
-          <Property Type="Decimal" Name="Amount" Nullable="true" Precision="10" Scale="2" />
-          <Property Type="Decimal" Name="Balance" Nullable="true" Precision="10" Scale="2" />
-          <Property Type="DateTime" Name="DueDate" Nullable="true" />
-          <Property Type="String" Name="Status" Nullable="false" MaxLength="20" />
-        </ComplexType>
-        <ComplexType Name="USP_FEE_AUDIT_LOG_Result">
-          <Property Type="Int32" Name="FeeID" Nullable="true" />
-          <Property Type="Int32" Name="StudentID" Nullable="true" />
-          <Property Type="String" Name="StudentName" Nullable="true" MaxLength="150" />
-          <Property Type="Decimal" Name="Amount" Nullable="true" Precision="10" Scale="2" />
-          <Property Type="String" Name="FeeType" Nullable="true" MaxLength="50" />
-          <Property Type="String" Name="AcademicYear" Nullable="true" MaxLength="20" />
-          <Property Type="DateTime" Name="Date" Nullable="true" />
-          <Property Type="String" Name="Status" Nullable="true" MaxLength="30" />
-          <Property Type="Decimal" Name="AmountPaid" Nullable="true" Precision="10" Scale="2" />
-          <Property Type="Decimal" Name="Balance" Nullable="true" Precision="10" Scale="2" />
-        </ComplexType>
-        <ComplexType Name="USP_View_Audit_Log_Result">
-          <Property Type="Int32" Name="AuditID" Nullable="false" />
-          <Property Type="Int32" Name="UserID" Nullable="false" />
-          <Property Type="String" Name="ActionPerformedBy" Nullable="true" MaxLength="100" />
-          <Property Type="String" Name="Action" Nullable="false" MaxLength="100" />
-          <Property Type="String" Name="Name" Nullable="true" MaxLength="201" />
-          <Property Type="String" Name="ReferenceID" Nullable="true" MaxLength="64" />
-          <Property Type="DateTime" Name="ActionTime" Nullable="true" Precision="23" />
         </ComplexType>
         <EntityType Name="User">
           <Key>
@@ -242,6 +243,18 @@
           <Property Name="CreatedOn" Type="DateTime" Precision="3" />
           <Property Name="Expiry" Type="DateTime" Nullable="false" Precision="3" />
         </EntityType>
+        <ComplexType Name="usp_StudentPaymentHistory_Result">
+          <Property Type="Int32" Name="PaymentID" Nullable="false" />
+          <Property Type="String" Name="FeeType" Nullable="true" MaxLength="50" />
+          <Property Type="Decimal" Name="Amount" Nullable="true" Precision="10" Scale="2" />
+          <Property Type="Decimal" Name="AmountPaid" Nullable="false" Precision="10" Scale="2" />
+          <Property Type="String" Name="PaymentMethod" Nullable="true" MaxLength="50" />
+          <Property Type="DateTime" Name="PaymentDate" Nullable="true" Precision="23" />
+          <Property Type="String" Name="Remarks" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="CurrentStatus" Nullable="false" MaxLength="20" />
+          <Property Type="Decimal" Name="CumulativePaid" Nullable="true" Precision="38" Scale="2" />
+          <Property Type="Decimal" Name="Balance" Nullable="true" Precision="38" Scale="2" />
+        </ComplexType>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -252,9 +265,7 @@
           <FunctionImportMapping FunctionImportName="usp_AddpaymentDetails" FunctionName="School_fee_Mng_SysModel.Store.usp_AddpaymentDetails" />
           <FunctionImportMapping FunctionImportName="usp_ResetPassword" FunctionName="School_fee_Mng_SysModel.Store.usp_ResetPassword" />
           <FunctionImportMapping FunctionImportName="usp_StdLogin" FunctionName="School_fee_Mng_SysModel.Store.usp_StdLogin" />
-          <FunctionImportMapping FunctionImportName="usp_RegisterUser" FunctionName="School_fee_Mng_SysModel.Store.usp_RegisterUser" />
           <FunctionImportMapping FunctionImportName="usp_AddStudent" FunctionName="School_fee_Mng_SysModel.Store.usp_AddStudent" />
-          <FunctionImportMapping FunctionImportName="usp_AdminLogin" FunctionName="School_fee_Mng_SysModel.Store.usp_AdminLogin" />
           <FunctionImportMapping FunctionImportName="usp_StuPasswordReset" FunctionName="School_fee_Mng_SysModel.Store.usp_StuPasswordReset" />
           <FunctionImportMapping FunctionImportName="usp_StudentViewFees" FunctionName="School_fee_Mng_SysModel.Store.usp_StudentViewFees">
             <ResultMapping>
@@ -267,85 +278,6 @@
                 <ScalarProperty Name="Balance" ColumnName="Balance" />
                 <ScalarProperty Name="DueDate" ColumnName="DueDate" />
                 <ScalarProperty Name="Status" ColumnName="Status" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
-          <FunctionImportMapping FunctionImportName="usp_StudentPaymentHistory" FunctionName="School_fee_Mng_SysModel.Store.usp_StudentPaymentHistory">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="School_fee_Mng_SysModel.usp_StudentPaymentHistory_Result">
-                <ScalarProperty Name="PaymentID" ColumnName="PaymentID" />
-                <ScalarProperty Name="FeeType" ColumnName="FeeType" />
-                <ScalarProperty Name="Amount" ColumnName="Amount" />
-                <ScalarProperty Name="AmountPaid" ColumnName="AmountPaid" />
-                <ScalarProperty Name="PaymentMethod" ColumnName="PaymentMethod" />
-                <ScalarProperty Name="PaymentDate" ColumnName="PaymentDate" />
-                <ScalarProperty Name="Remarks" ColumnName="Remarks" />
-                <ScalarProperty Name="CurrentStatus" ColumnName="CurrentStatus" />
-                <ScalarProperty Name="CumulativePaid" ColumnName="CumulativePaid" />
-                <ScalarProperty Name="Balance" ColumnName="Balance" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
-          <FunctionImportMapping FunctionImportName="usp_ViewPaymentRecord" FunctionName="School_fee_Mng_SysModel.Store.usp_ViewPaymentRecord">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="School_fee_Mng_SysModel.usp_ViewPaymentRecord_Result">
-                <ScalarProperty Name="StudentID" ColumnName="StudentID" />
-                <ScalarProperty Name="StudentName" ColumnName="StudentName" />
-                <ScalarProperty Name="FeeID" ColumnName="FeeID" />
-                <ScalarProperty Name="FeeType" ColumnName="FeeType" />
-                <ScalarProperty Name="PaymentID" ColumnName="PaymentID" />
-                <ScalarProperty Name="TotalFeeAmount" ColumnName="TotalFeeAmount" />
-                <ScalarProperty Name="PaymentAmount" ColumnName="PaymentAmount" />
-                <ScalarProperty Name="BalanceAfterPayment" ColumnName="BalanceAfterPayment" />
-                <ScalarProperty Name="PaymentDate" ColumnName="PaymentDate" />
-                <ScalarProperty Name="PaymentMethod" ColumnName="PaymentMethod" />
-                <ScalarProperty Name="CurrentFeeStatus" ColumnName="CurrentFeeStatus" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
-          <FunctionImportMapping FunctionImportName="usp_ViewPendingFee" FunctionName="School_fee_Mng_SysModel.Store.usp_ViewPendingFee">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="School_fee_Mng_SysModel.usp_ViewPendingFee_Result">
-                <ScalarProperty Name="FeeID" ColumnName="FeeID" />
-                <ScalarProperty Name="StudentID" ColumnName="StudentID" />
-                <ScalarProperty Name="Name" ColumnName="Name" />
-                <ScalarProperty Name="Class" ColumnName="Class" />
-                <ScalarProperty Name="Email" ColumnName="Email" />
-                <ScalarProperty Name="FeeType" ColumnName="FeeType" />
-                <ScalarProperty Name="AcademicYear" ColumnName="AcademicYear" />
-                <ScalarProperty Name="Amount" ColumnName="Amount" />
-                <ScalarProperty Name="Balance" ColumnName="Balance" />
-                <ScalarProperty Name="DueDate" ColumnName="DueDate" />
-                <ScalarProperty Name="Status" ColumnName="Status" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
-          <FunctionImportMapping FunctionImportName="USP_FEE_AUDIT_LOG" FunctionName="School_fee_Mng_SysModel.Store.USP_FEE_AUDIT_LOG">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="School_fee_Mng_SysModel.USP_FEE_AUDIT_LOG_Result">
-                <ScalarProperty Name="FeeID" ColumnName="FeeID" />
-                <ScalarProperty Name="StudentID" ColumnName="StudentID" />
-                <ScalarProperty Name="StudentName" ColumnName="StudentName" />
-                <ScalarProperty Name="Amount" ColumnName="Amount" />
-                <ScalarProperty Name="FeeType" ColumnName="FeeType" />
-                <ScalarProperty Name="AcademicYear" ColumnName="AcademicYear" />
-                <ScalarProperty Name="Date" ColumnName="Date" />
-                <ScalarProperty Name="Status" ColumnName="Status" />
-                <ScalarProperty Name="AmountPaid" ColumnName="AmountPaid" />
-                <ScalarProperty Name="Balance" ColumnName="Balance" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
-          <FunctionImportMapping FunctionImportName="USP_View_Audit_Log" FunctionName="School_fee_Mng_SysModel.Store.USP_View_Audit_Log">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="School_fee_Mng_SysModel.USP_View_Audit_Log_Result">
-                <ScalarProperty Name="AuditID" ColumnName="AuditID" />
-                <ScalarProperty Name="UserID" ColumnName="UserID" />
-                <ScalarProperty Name="ActionPerformedBy" ColumnName="ActionPerformedBy" />
-                <ScalarProperty Name="Action" ColumnName="Action" />
-                <ScalarProperty Name="Name" ColumnName="Name" />
-                <ScalarProperty Name="ReferenceID" ColumnName="ReferenceID" />
-                <ScalarProperty Name="ActionTime" ColumnName="ActionTime" />
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>
@@ -374,6 +306,30 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="usp_AdminLogin" FunctionName="School_fee_Mng_SysModel.Store.usp_AdminLogin" />
+          <FunctionImportMapping FunctionImportName="usp_RegisterUser" FunctionName="School_fee_Mng_SysModel.Store.usp_RegisterUser" />
+          <FunctionImportMapping FunctionImportName="USP_GET_FROM_FIELDS" FunctionName="School_fee_Mng_SysModel.Store.USP_GET_FROM_FIELDS" />
+          <FunctionImportMapping FunctionImportName="usp_ViewPendingFee" FunctionName="School_fee_Mng_SysModel.Store.usp_ViewPendingFee" />
+          <FunctionImportMapping FunctionImportName="usp_ViewPaymentRecord" FunctionName="School_fee_Mng_SysModel.Store.usp_ViewPaymentRecord" />
+          <FunctionImportMapping FunctionImportName="USP_View_Audit_Log" FunctionName="School_fee_Mng_SysModel.Store.USP_View_Audit_Log" />
+          <FunctionImportMapping FunctionImportName="USP_AuditFeeLog" FunctionName="School_fee_Mng_SysModel.Store.USP_AuditFeeLog" />
+          <FunctionImportMapping FunctionImportName="usp_StudentPaymentHistory" FunctionName="School_fee_Mng_SysModel.Store.usp_StudentPaymentHistory">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="School_fee_Mng_SysModel.usp_StudentPaymentHistory_Result">
+                <ScalarProperty Name="PaymentID" ColumnName="PaymentID" />
+                <ScalarProperty Name="FeeType" ColumnName="FeeType" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="AmountPaid" ColumnName="AmountPaid" />
+                <ScalarProperty Name="PaymentMethod" ColumnName="PaymentMethod" />
+                <ScalarProperty Name="PaymentDate" ColumnName="PaymentDate" />
+                <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+                <ScalarProperty Name="CurrentStatus" ColumnName="CurrentStatus" />
+                <ScalarProperty Name="CumulativePaid" ColumnName="CumulativePaid" />
+                <ScalarProperty Name="Balance" ColumnName="Balance" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="USP_GetStudents" FunctionName="School_fee_Mng_SysModel.Store.USP_GetStudents" />
         </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>

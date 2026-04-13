@@ -1,29 +1,32 @@
 ﻿using Microsoft.Ajax.Utilities;
 using Newtonsoft.Json;
+using SchoolFeeManagementSystem.Controllers.Interface;
 using SchoolFeeManagementSystem.DTO;
 using SchoolFeeManagementSystem.DTO.Request;
+using SchoolFeeManagementSystem.DTO.Response;
+using SchoolFeeManagementSystem.Methods;
 using SchoolFeeManagementSystem.Models;
+using Swashbuckle.Swagger;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data.Entity.Core.Objects;
 using System.Linq;
 using System.Net.Http;
+using System.Threading.Tasks;
 using System.Web;
 using System.Web.Http;
 using System.Web.Http.Results;
-using SchoolFeeManagementSystem.Methods;
-using SchoolFeeManagementSystem.Controllers.Interface;
-using Swashbuckle.Swagger;
-using SchoolFeeManagementSystem.DTO.Response;
-using System.Threading.Tasks;
-using System.Configuration;
+using System.Web.Mvc;
+using static SchoolFeeManagementSystem.DTO.Response.UserResponseDtos;
 
 namespace SchoolFeeManagementSystem.Controllers.Concrete
 {
-    public class UserRepository : IUser
+    public class UserRepository : BaseController, IUser
     {
         SchoolFeeMngSysEntities _SFMSDB;
         ResponseResultDtos responseResultDtos;
+        LoginResponseDtos loginResponseDtos;
         OTPMethods _OTP;
 
         public UserRepository()
@@ -31,114 +34,68 @@ namespace SchoolFeeManagementSystem.Controllers.Concrete
 
             _SFMSDB = new SchoolFeeMngSysEntities();
             responseResultDtos = new ResponseResultDtos();
+            loginResponseDtos = new LoginResponseDtos();
             _OTP = new OTPMethods();
         }
         // Implementation of user-related data operations would go here
-
-        public ResponseResultDtos SendRegistrationOTP(EmailRequest request)
-        {
-            ResponseResultDtos OtpMessage = new ResponseResultDtos();
-            try
-            {
-                if (!_OTP.IsValidEmail(request.Email))
-                {
-                    OtpMessage.message = "Invalid Email Address";
-                    OtpMessage.status = "Failed";
-                    OtpMessage.statusCode = "400";
-                    return OtpMessage;
-                }
-
-                bool isEmailExist = _SFMSDB.Users.Any(u => u.UserEmail == request.Email);
-
-                if (isEmailExist)
-                {
-                    OtpMessage.message = "Email Already Registered";
-                    OtpMessage.status = "Failed";
-                    OtpMessage.statusCode = "400";
-                    return OtpMessage;
-                }
-                else
-                {
-                    string otp = _OTP.GenerateOtp();
-                    _OTP.SaveOtp(request.Email, otp, "Registration");
-
-                    string subject = "Registration OTP - School Fee Portal";
-                    string body = $"<h3>Your OTP is <b>{otp}</b></h3> Valid for 5 minutes.";
-                    Task.Run(async () =>
-                    {
-                        try
-                        {
-                            await _OTP.SendEmailAsync(request.Email, subject, body);
-                        }
-                        catch (Exception ex)
-                        {
-                            // error
-                        }
-                    });
-                    
-                    OtpMessage.message = "OTP Sent Successfully";
-                    OtpMessage.status = "Success";
-                    OtpMessage.statusCode = "200";
-
-                }
-            }
-            catch (Exception ex)
-            {
-                OtpMessage.message = ex.Message;
-                OtpMessage.status = "Failed";
-                OtpMessage.statusCode = "400";
-            }
-            return OtpMessage;
-        }
-        public ResponseResultDtos RegisterUser(RegisterUser registerUser)
+        public LoginResponseDtos RegisterUser(RegisterUser registerUser)
         {
             try
             {
                 ObjectParameter Response = new ObjectParameter("Response", typeof(string));
+                ObjectParameter LoginUserId = new ObjectParameter("LoginUserId", typeof(string));
                 string JSON_DATA = JsonConvert.SerializeObject(registerUser);
-                _SFMSDB.usp_RegisterUser(JSON_DATA, Response);
-                responseResultDtos.message = Response.Value.ToString();
-                responseResultDtos.status = "Created";
-                responseResultDtos.statusCode = "201";
+                _SFMSDB.usp_RegisterUser(JSON_DATA, Response, LoginUserId);
+                loginResponseDtos.message = Response.Value.ToString();
+                loginResponseDtos.status = "Created";
+                loginResponseDtos.statusCode = "201";
+                loginResponseDtos.loginUserId = LoginUserId.Value.ToString();
+
             }
             catch (Exception ex)
             {
-                responseResultDtos.message = ex.Message;
-                responseResultDtos.status = "Failed";
-                responseResultDtos.statusCode = "400";
+                loginResponseDtos.message = ex.Message;
+                loginResponseDtos.status = "Failed";
+                loginResponseDtos.statusCode = "500";
+                loginResponseDtos.loginUserId = "";
             }
 
-            return responseResultDtos;
+            return loginResponseDtos;
         }
 
-        public ResponseResultDtos UserLogin(UserLogin userLogin)
+        public LoginResponseDtos UserLogin(UserLogin userLogin)
         {
             try
             {
                 ObjectParameter Response = new ObjectParameter("Response", typeof(string));
-                _SFMSDB.usp_AdminLogin(userLogin.UserEmail, userLogin.UserPassword, Response);
+                ObjectParameter LoginUserId = new ObjectParameter("LoginUserId", typeof(string));
+                _SFMSDB.usp_AdminLogin(userLogin.Email, userLogin.Password, Response, LoginUserId);
 
                 if(Response.Value.ToString() == "Login Succesfull")
                 {
-                    responseResultDtos.message = Response.Value.ToString();
-                    responseResultDtos.status = "Success";
-                    responseResultDtos.statusCode = "200";
+                    loginResponseDtos.message = Response.Value.ToString();
+                    loginResponseDtos.status = "Success";
+                    loginResponseDtos.statusCode = "200";
+                    loginResponseDtos.loginUserId = LoginUserId.Value.ToString();
                 }
                 else
                 {
-                    responseResultDtos.message = Response.Value.ToString();
-                    responseResultDtos.status = "Failed";
-                    responseResultDtos.statusCode = "400";
+                    loginResponseDtos.message = Response.Value.ToString();
+                    loginResponseDtos.status = "Failed";
+                    loginResponseDtos.statusCode = "400";
+                    loginResponseDtos.loginUserId = "";
                 }
                 
             }
             catch (Exception ex)
             {
-                responseResultDtos.message = ex.Message;
-                responseResultDtos.status = "Failed";
-                responseResultDtos.statusCode = "400";
+                loginResponseDtos.message = ex.Message;
+                loginResponseDtos.status = "Failed";
+                loginResponseDtos.statusCode = "500";
+                loginResponseDtos.loginUserId = "";
+
             }
-            return responseResultDtos;
+            return loginResponseDtos;
         }
 
         public ResponseResultDtos ResetPassword(ResetPassword resetPassword)
@@ -156,7 +113,7 @@ namespace SchoolFeeManagementSystem.Controllers.Concrete
             {
                 responseResultDtos.message = ex.Message;
                 responseResultDtos.status = "Failed";
-                responseResultDtos.statusCode = "400";
+                responseResultDtos.statusCode = "500";
             }
             return responseResultDtos;
         }
@@ -166,17 +123,18 @@ namespace SchoolFeeManagementSystem.Controllers.Concrete
             try
             {
                 ObjectParameter Response = new ObjectParameter("Response", typeof(string));
+                ObjectParameter StatusCode = new ObjectParameter("StatusCode", typeof(string));
                 string JSON_DATA = JsonConvert.SerializeObject(addStudent);
-                _SFMSDB.usp_AddStudent(JSON_DATA, Response);
+                _SFMSDB.usp_AddStudent(JSON_DATA, Response, StatusCode);
                 responseResultDtos.message = Response.Value.ToString();
-                responseResultDtos.status = "Created";
-                responseResultDtos.statusCode = "201";
+                responseResultDtos.status = "Succes";
+                responseResultDtos.statusCode = StatusCode.Value.ToString();
             }
             catch (Exception ex)
             {
                 responseResultDtos.message = ex.Message;
                 responseResultDtos.status = "Failed";
-                responseResultDtos.statusCode = "400";
+                responseResultDtos.statusCode = "500";
             }
             return responseResultDtos;
         }
@@ -186,8 +144,9 @@ namespace SchoolFeeManagementSystem.Controllers.Concrete
             try
             {
                 ObjectParameter Response = new ObjectParameter("Response", typeof(string));
+                ObjectParameter StatusCode = new ObjectParameter("StatusCode", typeof(string));
                 string JSON_DATA = JsonConvert.SerializeObject(addStudentFee);
-                _SFMSDB.usp_AddFeeRecord(JSON_DATA, Response);
+                _SFMSDB.usp_AddFeeRecord(JSON_DATA, Response, StatusCode);
                 responseResultDtos.message = Response.Value.ToString();
                 responseResultDtos.status = "Created";
                 responseResultDtos.statusCode = "201";
@@ -196,7 +155,7 @@ namespace SchoolFeeManagementSystem.Controllers.Concrete
             {
                 responseResultDtos.message = ex.Message;
                 responseResultDtos.status = "Failed";
-                responseResultDtos.statusCode = "400";
+                responseResultDtos.statusCode = "500";
             }
             return responseResultDtos;
         }
@@ -206,21 +165,13 @@ namespace SchoolFeeManagementSystem.Controllers.Concrete
             try
             {
                 ObjectParameter Response = new ObjectParameter("Response", typeof(string));
+                ObjectParameter StatusCode = new ObjectParameter("StatusCode", typeof(string));
                 string JSON_DATA = JsonConvert.SerializeObject(addStudentPayment);
-                _SFMSDB.usp_AddpaymentDetails(JSON_DATA, Response);
+                _SFMSDB.usp_AddpaymentDetails(JSON_DATA, Response, StatusCode);
                 responseResultDtos.message = Response.Value.ToString();
+                responseResultDtos.status = "Success";
+                responseResultDtos.statusCode = StatusCode.Value.ToString();
 
-                if (responseResultDtos.message == "Fee Paid, NO-Due")
-                {
-                    responseResultDtos.status = "Success";
-                    responseResultDtos.statusCode = "200";
-                }
-                else
-                {
-                    responseResultDtos.status = "Created";
-                    responseResultDtos.statusCode = "201";
-                }
-                
             }
             catch (Exception ex)
             {
@@ -231,87 +182,115 @@ namespace SchoolFeeManagementSystem.Controllers.Concrete
             return responseResultDtos;
         }
 
-        public ResponseResultsDataDtos<usp_ViewPendingFee_Result> ViewPendingFees(int? studentID = null)
+        public ViewPendingFeeAdmin ViewPendingFees(int? studentId = null)
         {
-            var responseResultsDataDtos = new ResponseResultsDataDtos<usp_ViewPendingFee_Result>();
+            var ViewPendingFeeAdmin = new ViewPendingFeeAdmin();
             try
             {
                 ObjectParameter Response = new ObjectParameter("Response", typeof(string));
-                var ListofpendingFees = _SFMSDB.usp_ViewPendingFee(studentID, Response).ToList();
-                responseResultsDataDtos.message = Response.Value.ToString();
-                responseResultsDataDtos.status = "Success";
-                responseResultsDataDtos.statusCode = "200";
-                responseResultsDataDtos.data = ListofpendingFees;
+                ObjectParameter statusCode = new ObjectParameter("statusCode", typeof(string));
+                _SFMSDB.usp_ViewPendingFee(studentId, Response, statusCode);
+                ViewPendingFeeAdmin.ViewPendingFee = Response.Value.ToString();
+                ViewPendingFeeAdmin.message = "Pending Fee Details Fecthed Successfully";
+                ViewPendingFeeAdmin.status = statusCode.Value.ToString() == "200" ? "Success" : "Failed";
+                ViewPendingFeeAdmin.statusCode = statusCode.Value.ToString();
 
             }
             catch (Exception ex)
             {
-                responseResultsDataDtos.message = ex.Message;
-                responseResultsDataDtos.status = "Failed";
-                responseResultsDataDtos.statusCode = "400";
+                ViewPendingFeeAdmin.message = ex.Message;
+                ViewPendingFeeAdmin.status = "Failed";
+                ViewPendingFeeAdmin.statusCode = "400";
             }
-            return responseResultsDataDtos;
+            return ViewPendingFeeAdmin;
         }
 
-        public ResponseResultsDataDtos<usp_ViewPaymentRecord_Result> ViewPaymentRecord(int? studentID = null)
+        public ViewPaymentRecordAdmin ViewPaymentRecord(int? StudentId = null)
         {
-            var responseResultsDataDtos = new ResponseResultsDataDtos<usp_ViewPaymentRecord_Result>();
+            var viewPaymentRecordAdminDto = new ViewPaymentRecordAdmin();
             try
             {
                 ObjectParameter Response = new ObjectParameter("Response", typeof(string));
-                var ListofPayments = _SFMSDB.usp_ViewPaymentRecord(studentID, Response).ToList();
-                responseResultsDataDtos.message = Response.Value.ToString();
-                responseResultsDataDtos.status = "Success";
-                responseResultsDataDtos.statusCode = "200";
-                responseResultsDataDtos.data = ListofPayments;
+                ObjectParameter statusCode = new ObjectParameter("statusCode", typeof(string));
+                ObjectParameter JSONSTRING = new ObjectParameter("JSONSTRING", typeof(string));
+                _SFMSDB.usp_ViewPaymentRecord(StudentId, Response, statusCode, JSONSTRING);
+                viewPaymentRecordAdminDto.message = Response.Value.ToString();
+                viewPaymentRecordAdminDto.status = statusCode.Value.ToString() == "200" ? "Success" : "Failed";
+                viewPaymentRecordAdminDto.statusCode = statusCode.Value.ToString();
+                viewPaymentRecordAdminDto.viewPaymentRecordAdmin = JSONSTRING.Value.ToString();
             }
             catch (Exception ex)
             {
-                responseResultsDataDtos.message = ex.Message;
-                responseResultsDataDtos.status = "Failed";
-                responseResultsDataDtos.statusCode = "400";
+                viewPaymentRecordAdminDto.message = ex.Message;
+                viewPaymentRecordAdminDto.status = "Failed";
+                viewPaymentRecordAdminDto.statusCode = "400";
             }
-            return responseResultsDataDtos;
+            return viewPaymentRecordAdminDto;
         }
 
-        public ResponseResultsDataDtos<USP_FEE_AUDIT_LOG_Result> ViewFeeAuditLog(int studentID)
+        public AuditLogFeeAdmin ViewFeeAuditLog(int loginUserId, int? studentId = null)
         {
-            var responseResultDataDtos = new ResponseResultsDataDtos<USP_FEE_AUDIT_LOG_Result>();
+            var auditLogFeeAdmin = new AuditLogFeeAdmin();
             try
-            { 
-                var ListofFeeAuditLog = _SFMSDB.USP_FEE_AUDIT_LOG(studentID).ToList();
-                responseResultDataDtos.message = "Success";
-                responseResultDataDtos.status = "Success";
-                responseResultDataDtos.statusCode = "200";
-                responseResultDataDtos.data = ListofFeeAuditLog;
+            {
+                ObjectParameter statusCode = new ObjectParameter("statusCode", typeof(string));
+                ObjectParameter JSONSTRING = new ObjectParameter("JSONSTRING", typeof(string));
+                _SFMSDB.USP_AuditFeeLog(loginUserId, studentId, statusCode, JSONSTRING);
+                auditLogFeeAdmin.message = "Success";
+                auditLogFeeAdmin.status = statusCode.Value.ToString() == "200" ? "Success" : "Failed";
+                auditLogFeeAdmin.statusCode = statusCode.Value.ToString();
+                auditLogFeeAdmin.auditLogFeeAdmin = JSONSTRING.Value.ToString();
             }
             catch (Exception)
             {
-                responseResultDataDtos.message ="User Doesn't Exist";
-                responseResultDataDtos.status = "Failed";
-                responseResultDataDtos.statusCode = "400";
+                auditLogFeeAdmin.message ="User Doesn't Exist";
+                auditLogFeeAdmin.status = "Failed";
+                auditLogFeeAdmin.statusCode = "400";
             }
-            return responseResultDataDtos;
+            return auditLogFeeAdmin;
         }
 
-        public ResponseResultsDataDtos<USP_View_Audit_Log_Result> ViewAuditLog(int loggedInUserID)
+        public AuditLogAdmin ViewAuditLog(int loginUserId)
         {
-            var responseResultDataDtos = new ResponseResultsDataDtos<USP_View_Audit_Log_Result>();
+            var auditLogAdmin = new AuditLogAdmin();
             try
             {
-                var ListofAuditLogs = _SFMSDB.USP_View_Audit_Log(loggedInUserID).ToList();
-                responseResultDataDtos.message = "Success";
-                responseResultDataDtos.status = "Success";
-                responseResultDataDtos.statusCode = "200";
-                responseResultDataDtos.data = ListofAuditLogs;
+                ObjectParameter statusCode = new ObjectParameter("statusCode", typeof(string));
+                ObjectParameter JSONSTRING = new ObjectParameter("JSONSTRING", typeof(string));
+                _SFMSDB.USP_View_Audit_Log(loginUserId, statusCode, JSONSTRING);
+                auditLogAdmin.message = "Success";
+                auditLogAdmin.status = statusCode.Value.ToString() == "200" ? "Success" : "Failed";
+                auditLogAdmin.statusCode = statusCode.Value.ToString();
+                auditLogAdmin.auditLogAdmin = JSONSTRING.Value.ToString();
             }
             catch (Exception)
             {
-                responseResultDataDtos.message = "User Doesn't Exist";
-                responseResultDataDtos.status = "Failed";
-                responseResultDataDtos.statusCode = "400";
+                auditLogAdmin.message = "User Doesn't Exist";
+                auditLogAdmin.status = "Failed";
+                auditLogAdmin.statusCode = "400";
             }
-            return responseResultDataDtos;
+            return auditLogAdmin;
+        }
+        public ViewStudents ViewStudents(int loginUserId, int? studentId = null)
+        {
+            var viewStudent = new ViewStudents();
+            try
+            {
+                ObjectParameter statusCode = new ObjectParameter("statusCode", typeof(string));
+                ObjectParameter JSONSTRING = new ObjectParameter("JSONSTRING", typeof(string));
+                _SFMSDB.USP_GetStudents(loginUserId, studentId, statusCode, JSONSTRING);
+                viewStudent.message = "Success";
+                viewStudent.status = statusCode.Value.ToString() == "200" ? "Success" : "Failed";
+                viewStudent.statusCode = statusCode.Value.ToString();
+                viewStudent.viewStudents = JSONSTRING.Value.ToString();
+            }
+            catch (Exception)
+            {
+                viewStudent.message = "Failed";
+                viewStudent.status = "Failed";
+                viewStudent.statusCode = "400";
+            }
+            return viewStudent;
         }
 
     }
