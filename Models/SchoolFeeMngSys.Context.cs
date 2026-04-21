@@ -203,5 +203,37 @@ namespace SchoolFeeManagementSystem.Models
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("USP_GetStudents", loginUserIdParameter, studentIdParameter, statusCode, jSONSTRING);
         }
+    
+        public virtual ObjectResult<string> USP_GetProducts(string search, ObjectParameter statusCode, ObjectParameter message)
+        {
+            var searchParameter = search != null ?
+                new ObjectParameter("Search", search) :
+                new ObjectParameter("Search", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<string>("USP_GetProducts", searchParameter, statusCode, message);
+        }
+    
+        public virtual int USP_ManageCart(Nullable<int> productId, string action, ObjectParameter statusCode, ObjectParameter message)
+        {
+            var productIdParameter = productId.HasValue ?
+                new ObjectParameter("ProductId", productId) :
+                new ObjectParameter("ProductId", typeof(int));
+    
+            var actionParameter = action != null ?
+                new ObjectParameter("Action", action) :
+                new ObjectParameter("Action", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("USP_ManageCart", productIdParameter, actionParameter, statusCode, message);
+        }
+    
+        public virtual ObjectResult<string> USP_GetCartItems(ObjectParameter statusCode, ObjectParameter message)
+        {
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<string>("USP_GetCartItems", statusCode, message);
+        }
+    
+        public virtual int USP_CheckOut(ObjectParameter statusCode, ObjectParameter message)
+        {
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("USP_CheckOut", statusCode, message);
+        }
     }
 }

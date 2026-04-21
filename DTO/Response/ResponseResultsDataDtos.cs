@@ -62,4 +62,27 @@ namespace SchoolFeeManagementSystem.DTO.Response
         public string statusCode { get; set; }
         public string viewStudents { get; set; }
     }
+
+
+    public class GetProductResponseDto
+    {
+        public int id { get; set; }
+        public string title { get; set; }
+        public string brand { get; set; }
+        public string description { get; set; }
+        public string category { get; set; }
+        public decimal price { get; set; }
+        public decimal ratings { get; set; }   
+        public decimal discount { get; set; }
+        public int stock { get; set; }
+        public string thumbnail { get; set; }
+    }
+    public class GetProductsResponseDto
+    {
+        public string message { get; set; }
+        public string status { get; set; }
+        public string statusCode { get; set; }
+        public List<GetProductResponseDto> products { get; set; } = new List<GetProductResponseDto>();
+    }
+
 }

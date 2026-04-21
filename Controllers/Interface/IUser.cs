@@ -25,5 +25,9 @@ namespace SchoolFeeManagementSystem.Controllers.Interface
         AuditLogFeeAdmin ViewFeeAuditLog(int loginUserId, int? studentId = null);
         AuditLogAdmin ViewAuditLog(int loginUserId);
         ViewStudents ViewStudents(int loginUserId, int? studentId = null);
+        GetProductsResponseDto GetProducts(string search);
+        ResponseResultDtos ManageCart(ManageCart req);
+        GetCartItems GetCartItems();
+        ResponseResultDtos CheckOut();
     }
 }

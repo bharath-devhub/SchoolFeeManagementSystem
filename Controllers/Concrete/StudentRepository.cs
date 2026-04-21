@@ -296,7 +296,7 @@ namespace SchoolFeeManagementSystem.Controllers.Concrete
             {
                 var requestBody = new
                 {
-                    model = "fee-assistantNC",
+                    model = "fee-assistant",
                     prompt = prompt,
                     stream = false,
                     keep_alive = "60m",

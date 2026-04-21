@@ -55,16 +55,35 @@
           <Parameter Name="StatusCode" Type="nvarchar" Mode="InOut" />
           <Parameter Name="JSONSTRING" Type="nvarchar(max)" Mode="InOut" />
         </Function>
+        <Function Name="USP_CheckOut" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="StatusCode" Type="nvarchar" Mode="InOut" />
+          <Parameter Name="Message" Type="nvarchar" Mode="InOut" />
+        </Function>
         <Function Name="USP_GET_FROM_FIELDS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="FormId" Type="int" Mode="In" />
           <Parameter Name="Response" Type="nvarchar(max)" Mode="InOut" />
           <Parameter Name="StatusCode" Type="nvarchar" Mode="InOut" />
+        </Function>
+        <Function Name="USP_GetCartItems" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="StatusCode" Type="nvarchar" Mode="InOut" />
+          <Parameter Name="Message" Type="nvarchar" Mode="InOut" />
+        </Function>
+        <Function Name="USP_GetProducts" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Search" Type="nvarchar" Mode="In" />
+          <Parameter Name="StatusCode" Type="nvarchar" Mode="InOut" />
+          <Parameter Name="Message" Type="nvarchar" Mode="InOut" />
         </Function>
         <Function Name="USP_GetStudents" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="LoginUserId" Type="int" Mode="In" />
           <Parameter Name="studentId" Type="int" Mode="In" />
           <Parameter Name="StatusCode" Type="nvarchar" Mode="InOut" />
           <Parameter Name="JSONSTRING" Type="nvarchar(max)" Mode="InOut" />
+        </Function>
+        <Function Name="USP_ManageCart" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ProductId" Type="int" Mode="In" />
+          <Parameter Name="Action" Type="nvarchar" Mode="In" />
+          <Parameter Name="StatusCode" Type="nvarchar" Mode="InOut" />
+          <Parameter Name="Message" Type="nvarchar" Mode="InOut" />
         </Function>
         <Function Name="usp_RegisterUser" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="JSON" Type="varchar(max)" Mode="In" />
@@ -209,6 +228,25 @@
             <Parameter Name="StatusCode" Mode="InOut" Type="String" />
             <Parameter Name="JSONSTRING" Mode="InOut" Type="String" />
           </FunctionImport>
+          <FunctionImport Name="USP_GetProducts" ReturnType="Collection(String)">
+            <Parameter Name="Search" Mode="In" Type="String" />
+            <Parameter Name="StatusCode" Mode="InOut" Type="String" />
+            <Parameter Name="Message" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="USP_ManageCart">
+            <Parameter Name="ProductId" Mode="In" Type="Int32" />
+            <Parameter Name="Action" Mode="In" Type="String" />
+            <Parameter Name="StatusCode" Mode="InOut" Type="String" />
+            <Parameter Name="Message" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="USP_GetCartItems" ReturnType="Collection(String)">
+            <Parameter Name="StatusCode" Mode="InOut" Type="String" />
+            <Parameter Name="Message" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="USP_CheckOut">
+            <Parameter Name="StatusCode" Mode="InOut" Type="String" />
+            <Parameter Name="Message" Mode="InOut" Type="String" />
+          </FunctionImport>
         </EntityContainer>
         <ComplexType Name="usp_StudentViewFees_Result">
           <Property Type="Int32" Name="FeeID" Nullable="false" />
@@ -330,6 +368,10 @@
             </ResultMapping>
           </FunctionImportMapping>
           <FunctionImportMapping FunctionImportName="USP_GetStudents" FunctionName="School_fee_Mng_SysModel.Store.USP_GetStudents" />
+          <FunctionImportMapping FunctionImportName="USP_GetProducts" FunctionName="School_fee_Mng_SysModel.Store.USP_GetProducts" />
+          <FunctionImportMapping FunctionImportName="USP_ManageCart" FunctionName="School_fee_Mng_SysModel.Store.USP_ManageCart" />
+          <FunctionImportMapping FunctionImportName="USP_GetCartItems" FunctionName="School_fee_Mng_SysModel.Store.USP_GetCartItems" />
+          <FunctionImportMapping FunctionImportName="USP_CheckOut" FunctionName="School_fee_Mng_SysModel.Store.USP_CheckOut" />
         </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>

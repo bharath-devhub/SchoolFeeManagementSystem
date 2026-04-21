@@ -134,7 +134,7 @@ namespace SchoolFeeManagementSystem.Controllers
 
             var spResult = _UserRepository.RegisterUser(registerUser);
 
-            return Ok(new { message = spResult.message, spResult.statusCode, spResult.status});
+            return Ok(new { message = spResult.message, spResult.statusCode, spResult.status });
         }
 
 
@@ -157,11 +157,11 @@ namespace SchoolFeeManagementSystem.Controllers
                 {
                     message = "Email not registered",
                     status = "Failed",
-                    statusCode = "400" 
+                    statusCode = "400"
                 });
 
             string otp = _Otp.GenerateOtp();
-            await _Otp.SaveOtp(request.Email, otp ,"ForgotPassword");
+            await _Otp.SaveOtp(request.Email, otp, "ForgotPassword");
 
             await _Otp.SendEmailAsync(
                 request.Email,
@@ -213,8 +213,8 @@ namespace SchoolFeeManagementSystem.Controllers
             {
                 return BadRequest("User not found");
             }
-                
-            if(user.UserPassword == request.NewPassword)
+
+            if (user.UserPassword == request.NewPassword)
             {
                 return BadRequest("New Password can't be same as old Password");
             }
@@ -230,7 +230,7 @@ namespace SchoolFeeManagementSystem.Controllers
         [Route("ResetPassword")]
         public IHttpActionResult ResetPassword(ResetPassword resetPassword)
         {
-            var result  = _UserRepository.ResetPassword(resetPassword);
+            var result = _UserRepository.ResetPassword(resetPassword);
             return Ok(result);
         }
 
@@ -293,7 +293,7 @@ namespace SchoolFeeManagementSystem.Controllers
         }
 
         [HttpGet]
-        [Route ("ViewFeeAuditLog")]
+        [Route("ViewFeeAuditLog")]
         public IHttpActionResult ViewFeeAuditLog(int loginUserId, int? studentId = null)
         {
             var result = _UserRepository.ViewFeeAuditLog(loginUserId, studentId);
@@ -304,6 +304,36 @@ namespace SchoolFeeManagementSystem.Controllers
         public IHttpActionResult ViewStudents(int loginUserId, int? studentId = null)
         {
             var result = _UserRepository.ViewStudents(loginUserId, studentId);
+            return Ok(result);
+        }
+
+        [HttpGet]
+        [Route("GetProducts")]
+        public IHttpActionResult GetProducts(string search)
+        {
+            var result = _UserRepository.GetProducts(search);
+            return Ok(result);
+        }
+
+        [HttpPost]
+        [Route("ManageCart")]
+        public IHttpActionResult ManageCart(ManageCart manageCart)
+        {
+            var result = _UserRepository.ManageCart(manageCart);
+            return Ok(result);
+        }
+        [HttpGet]
+        [Route("GetCartItems")]
+        public IHttpActionResult GetCartItems()
+        {
+            var result = _UserRepository.GetCartItems();
+            return Ok(result);
+        }
+        [HttpGet]
+        [Route("CheckOut")]
+        public IHttpActionResult CheckOut()
+        {
+            var result = _UserRepository.CheckOut();
             return Ok(result);
         }
     }

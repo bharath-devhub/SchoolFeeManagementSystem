@@ -90,4 +90,10 @@ namespace SchoolFeeManagementSystem.DTO.Request
     {
         public long MenuID { get; set; }
     }
+
+    public class ManageCart
+    {
+        public int productId { get; set; }
+        public string action { get; set; }
+    }
 }

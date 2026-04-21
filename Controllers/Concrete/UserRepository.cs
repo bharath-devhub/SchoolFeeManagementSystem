@@ -71,7 +71,7 @@ namespace SchoolFeeManagementSystem.Controllers.Concrete
                 ObjectParameter LoginUserId = new ObjectParameter("LoginUserId", typeof(string));
                 _SFMSDB.usp_AdminLogin(userLogin.Email, userLogin.Password, Response, LoginUserId);
 
-                if(Response.Value.ToString() == "Login Succesfull")
+                if (Response.Value.ToString() == "Login Succesfull")
                 {
                     loginResponseDtos.message = Response.Value.ToString();
                     loginResponseDtos.status = "Success";
@@ -85,7 +85,7 @@ namespace SchoolFeeManagementSystem.Controllers.Concrete
                     loginResponseDtos.statusCode = "400";
                     loginResponseDtos.loginUserId = "";
                 }
-                
+
             }
             catch (Exception ex)
             {
@@ -243,7 +243,7 @@ namespace SchoolFeeManagementSystem.Controllers.Concrete
             }
             catch (Exception)
             {
-                auditLogFeeAdmin.message ="User Doesn't Exist";
+                auditLogFeeAdmin.message = "User Doesn't Exist";
                 auditLogFeeAdmin.status = "Failed";
                 auditLogFeeAdmin.statusCode = "400";
             }
@@ -292,7 +292,98 @@ namespace SchoolFeeManagementSystem.Controllers.Concrete
             }
             return viewStudent;
         }
+        public GetProductsResponseDto GetProducts(string search)
+        {
+            var response = new GetProductsResponseDto();
 
+            try
+            {
+                ObjectParameter statusCode = new ObjectParameter("StatusCode", typeof(string));
+                ObjectParameter message = new ObjectParameter("Message", typeof(string));
+
+                var result = _SFMSDB.USP_GetProducts(search, statusCode, message).FirstOrDefault();
+
+                string jsonData = result;
+
+                response.products = JsonConvert.DeserializeObject<List<GetProductResponseDto>>(jsonData);
+
+                response.statusCode = statusCode.Value.ToString();
+                response.message = message.Value.ToString();
+                response.status = response.statusCode == "200" ? "Success" : "Failed";
+            }
+            catch (Exception)
+            {
+                response.message = "Failed";
+                response.status = "Failed";
+                response.statusCode = "400";
+                response.products = new List<GetProductResponseDto>();
+            }
+
+            return response;
+        }
+        public ResponseResultDtos ManageCart(ManageCart req)
+        {
+            var response = new ResponseResultDtos();
+            try
+            {
+                ObjectParameter statusCode = new ObjectParameter("StatusCode", typeof(string));
+                ObjectParameter message = new ObjectParameter("Message", typeof(string));
+                _SFMSDB.USP_ManageCart(req.productId, req.action, statusCode, message);
+                response.statusCode = statusCode.Value.ToString();
+                response.message = message.Value.ToString();
+                response.status = response.statusCode == "200" ? "Success" : "Failed";
+            }
+            catch (Exception)
+            {
+                response.message = "Failed";
+                response.status = "Failed";
+                response.statusCode = "400";
+            }
+            return response;
+        }
+        public GetCartItems GetCartItems()
+        {
+            var response = new GetCartItems();
+            try
+            {
+                ObjectParameter statusCode = new ObjectParameter("StatusCode", typeof(string));
+                ObjectParameter message = new ObjectParameter("Message", typeof(string));
+                var result = _SFMSDB.USP_GetCartItems(statusCode, message).FirstOrDefault();
+                string jsonData = result;
+                response.cartItems = JsonConvert.DeserializeObject<List<GetCartItem>>(jsonData);
+                response.statusCode = statusCode.Value.ToString();
+                response.message = message.Value.ToString();
+                response.status = response.statusCode == "200" ? "Success" : "Failed";
+            }
+            catch (Exception)
+            {
+                response.message = "Failed";
+                response.status = "Failed";
+                response.statusCode = "400";
+                response.cartItems = new List<GetCartItem>();
+            }
+            return response;
+        }
+        public ResponseResultDtos CheckOut()
+        {
+            var response = new ResponseResultDtos();
+            try
+            {
+                ObjectParameter statusCode = new ObjectParameter("StatusCode", typeof(string));
+                ObjectParameter message = new ObjectParameter("Message", typeof(string));
+                _SFMSDB.USP_CheckOut(statusCode, message);
+                response.statusCode = statusCode.Value.ToString();
+                response.message = message.Value.ToString();
+                response.status = response.statusCode == "200" ? "Success" : "Failed";
+            }
+            catch (Exception)
+            {
+                response.message = "Failed";
+                response.status = "Failed";
+                response.statusCode = "400";
+            }
+            return response;
+
+        }
     }
-
 }
